@@ -15,7 +15,7 @@ jobs:
       - name: Setup Go for building from source
         uses: actions/setup-go@v6
         with:
-          go-version: '1.26.x' # Currently harbor-cli requires Go 1.26 or later to build from source
+          go-version: 'stable'
           cache: true
 
       - name: Setup Harbor CLI @ main (from source)

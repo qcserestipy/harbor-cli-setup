@@ -80,7 +80,7 @@ steps:
   - name: Setup Go
     uses: actions/setup-go@v6
     with:
-      go-version: '1.26.x'
+      go-version: 'stable'
 
   - name: Setup Harbor CLI (from source)
     uses: qcserestipy/harbor-cli-setup@v0.0.3
@@ -102,7 +102,7 @@ steps:
   - name: Setup Go
     uses: actions/setup-go@v6
     with:
-      go-version: '1.26.x'
+      go-version: 'stable'
 
   - name: Setup Harbor CLI (from main)
     uses: qcserestipy/harbor-cli-setup@v0.0.3

@@ -29,18 +29,17 @@ export async function InstallHarborCli(
   installDir: string,
   isWindows: boolean
 ): Promise<string> {
-  const sourceBinaryName = "harbor-cli";
-  const targetBinaryName = isWindows ? "harbor-cli.exe" : "harbor-cli";
+  const binaryName = isWindows ? "harbor-cli.exe" : "harbor-cli";
 
-  const foundBinary = await findFileByName(extractDir, sourceBinaryName);
+  const foundBinary = await findFileByName(extractDir, binaryName);
 
   if (!foundBinary) {
-    throw new Error(`Could not find ${sourceBinaryName} binary in ${extractDir}`);
+    throw new Error(`Could not find ${binaryName} binary in ${extractDir}`);
   }
 
   await fs.mkdir(installDir, { recursive: true });
 
-  const targetPath = path.join(installDir, targetBinaryName);
+  const targetPath = path.join(installDir, binaryName);
 
   await fs.copyFile(foundBinary, targetPath);
 
