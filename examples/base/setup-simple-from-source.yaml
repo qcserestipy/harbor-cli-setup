@@ -19,7 +19,7 @@ jobs:
           cache: true
 
       - name: Setup Harbor CLI @ main (from source)
-        uses: qcserestipy/harbor-cli-setup@v0.0.3
+        uses: qcserestipy/harbor-cli-setup@v0.0.4
         with:
           version: 'main'          # or a tag like v0.0.19, or 'main'
           build_from_source: 'true' # set to 'true' to build from source (requires Go)

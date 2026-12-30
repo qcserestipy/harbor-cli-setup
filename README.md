@@ -35,6 +35,10 @@ Alternatively, set `build_from_source: 'true'` to build from source instead of d
 |--------|-------------|
 | `version` | The version/tag that was installed or built |
 | `path` | Full path to the harbor-cli binary |
+| `tag` | Git tag of the source build (build_from_source only) |
+| `git-commit` | Commit the source build was made from (build_from_source only) |
+| `go-version` | Go version used for the source build (build_from_source only) |
+| `build-time` | Timestamp of the source build (build_from_source only) |
 
 ## Usage
 
@@ -45,7 +49,7 @@ steps:
   - uses: actions/checkout@v4
   
   - name: Setup Harbor CLI
-    uses: qcserestipy/harbor-cli-setup@v0.0.3
+    uses: qcserestipy/harbor-cli-setup@v0.0.4
     id: harbor-cli
   
   - name: Use Harbor CLI
@@ -60,7 +64,7 @@ steps:
   - uses: actions/checkout@v4
   
   - name: Setup Harbor CLI
-    uses: qcserestipy/harbor-cli-setup@v0.0.3
+    uses: qcserestipy/harbor-cli-setup@v0.0.4
     id: harbor-cli
     with:
       version: 'v0.0.19'
@@ -83,7 +87,7 @@ steps:
       go-version: 'stable'
 
   - name: Setup Harbor CLI (from source)
-    uses: qcserestipy/harbor-cli-setup@v0.0.3
+    uses: qcserestipy/harbor-cli-setup@v0.0.4
     id: harbor-cli
     with:
       version: 'v0.0.19'
@@ -105,7 +109,7 @@ steps:
       go-version: 'stable'
 
   - name: Setup Harbor CLI (from main)
-    uses: qcserestipy/harbor-cli-setup@v0.0.3
+    uses: qcserestipy/harbor-cli-setup@v0.0.4
     id: harbor-cli
     with:
       version: 'main'
@@ -131,7 +135,7 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Setup Harbor CLI
-        uses: qcserestipy/harbor-cli-setup@v0.0.3
+        uses: qcserestipy/harbor-cli-setup@v0.0.4
         id: harbor-cli
         with:
           version: 'latest'
