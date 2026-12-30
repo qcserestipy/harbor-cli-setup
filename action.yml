@@ -8,14 +8,28 @@ branding:
 
 inputs:
   version:
-    description: "Harbor CLI version to install, for example v0.0.19 or latest"
+    description: "Harbor CLI version to install, for example v0.0.19, latest, or main (source builds only)"
     required: false
     default: "latest"
 
   build_from_source:
-    description: "Build Harbor CLI from the latest main branch instead of downloading a release"
+    description: "Build Harbor CLI from source instead of downloading a release; requires Go to be set up"
     required: false
     default: "false"
+
+outputs:
+  version:
+    description: "Version/tag that was installed or built"
+  path:
+    description: "Full path to the harbor-cli binary"
+  tag:
+    description: "Git tag describe output (build_from_source only)"
+  git-commit:
+    description: "Git commit the binary was built from (build_from_source only)"
+  go-version:
+    description: "Go version used for the build (build_from_source only)"
+  build-time:
+    description: "Build timestamp (build_from_source only)"
 
 runs:
   using: "node24"

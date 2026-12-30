@@ -1,6 +1,10 @@
 import { Git, RepoUrl } from "./constants.js";
 
 export async function FindLatest(desiredVersion: string): Promise<string> {
+  if (desiredVersion === "main") {
+    return "main";
+  }
+
   const list = await Git.listRemote(["--tags", RepoUrl]);
   const versions: string[] = [];
   list.split("\n").forEach((line) => {
@@ -17,19 +21,16 @@ export async function FindLatest(desiredVersion: string): Promise<string> {
   );
 
   if (desiredVersion === "latest") {
-    return sorted[sorted.length - 1] || "";
-  }
-  else if (desiredVersion === "main") {
-    return "main";
-  } else {
-    const exactMatch = sorted.find((v) => v === desiredVersion);
-    if (exactMatch) {
-      return exactMatch;
+    const latest = sorted[sorted.length - 1];
+    if (!latest) {
+      throw new Error("No release tags found in repository");
     }
+    return latest;
   }
-  throw new Error(`Version ${desiredVersion} not found in repository tags`);
-}
 
-export async function CloneRepo(version: string): Promise<void> {
-  await Git.clone(RepoUrl, "./harbor-cli", ["--branch", version, "--depth", "1"]);
+  if (sorted.includes(desiredVersion)) {
+    return desiredVersion;
+  }
+
+  throw new Error(`Version ${desiredVersion} not found in repository tags`);
 }

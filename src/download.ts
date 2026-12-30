@@ -16,31 +16,28 @@ function getOwnerAndRepo(repoUrl: string): { owner: string; repo: string } {
 
 export async function DownloadAndExtractRelease(
   version: string,
-  buildFromSource: boolean,
   platform: HarborPlatform
 ): Promise<[string, string]> {
   const { owner, repo } = getOwnerAndRepo(RepoUrl);
+  const assetName = AssetName(version, platform);
   // e.g. https://github.com/goharbor/harbor-cli/releases/download/v0.0.19/harbor-cli_0.0.19_darwin_arm64.tar.gz
-  let tarballUrl: string;
-  if (buildFromSource && version !== "main") {
-    tarballUrl = `https://github.com/${owner}/${repo}/archive/refs/tags/${version}.${platform.extension}`;
-  } else if (buildFromSource && version === "main") {
-    tarballUrl = `https://github.com/${owner}/${repo}/archive/refs/heads/main.${platform.extension}`;
-  } else {
-    const assetName = AssetName(version, platform);
-    tarballUrl = `https://github.com/${owner}/${repo}/releases/download/${version}/${assetName}`;
-  }
-  core.debug(`Downloading ${tarballUrl}`);
-  const downloadedPath = await tc.downloadTool(tarballUrl);
-  core.debug(`Downloaded archive to ${downloadedPath} `);
-  const extractedPath = await tc.extractTar(downloadedPath);
-  core.debug(`Extracted archive to ${extractedPath} `);
+  const assetUrl = `https://github.com/${owner}/${repo}/releases/download/${version}/${assetName}`;
+
+  core.debug(`Downloading ${assetUrl}`);
+  const downloadedPath = await tc.downloadTool(assetUrl);
+  core.debug(`Downloaded archive to ${downloadedPath}`);
+
+  const extractedPath =
+    platform.extension === "zip"
+      ? await tc.extractZip(downloadedPath)
+      : await tc.extractTar(downloadedPath);
+  core.debug(`Extracted archive to ${extractedPath}`);
+
   return [extractedPath, downloadedPath];
 }
 
 export async function DownloadChecksum(version: string): Promise<string> {
   const { owner, repo } = getOwnerAndRepo(RepoUrl);
-  // e.g. https://github.com/goharbor/harbor-cli/releases/download/v0.0.19/checksums.txt
   const checksumUrl = `https://github.com/${owner}/${repo}/releases/download/${version}/checksums.txt`;
   const downloadedPath = await tc.downloadTool(checksumUrl);
   core.debug(`Downloaded checksum file to ${downloadedPath}`);
